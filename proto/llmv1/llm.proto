@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package llm.v1;
+
+option go_package = "github.com/lekenzi/GO_me/proto/llmv1;llmv1";
+
+service LLMService {
+  // One request, one response.
+  rpc Complete(CompleteRequest) returns (CompleteResponse);
+  // One request, many responses: tokens as they are produced.
+  rpc StreamComplete(CompleteRequest) returns (stream Token);
+}
+
+message CompleteRequest {
+  string prompt = 1;
+  optional int32 max_tokens = 2; // optional: "not set" differs from 0
+}
+
+message CompleteResponse {
+  string text = 1;
+  Usage usage = 2;
+}
+
+message Usage {
+  int32 tokens_in = 1;
+  int32 tokens_out = 2;
+}
+
+message Token {
+  string text = 1;
+}
